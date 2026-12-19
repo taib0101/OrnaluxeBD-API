@@ -28,7 +28,19 @@ class LoggedInAdmin(BaseAuthentication, BasePermission):
         
         header_format = auth_header.split()
 
-        print("header_format = ", header_format)
+        if len(header_format) != 2 or header_format[0].lower() != 'bearer':
+            raise AppExceptionCase.UnAuthorized("UnAuthorized")
+
+        token_credential = header_format[1]
+
+        authorize_roles(token_credential, allowed_roles=['admin'])
+
+    def has_permission(self, request, view):
+        auth_header = request.headers["Authorization"]
+        if not auth_header:
+            raise AppExceptionCase.UnAuthorized("UnAuthorized")
+        
+        header_format = auth_header.split()
 
         if len(header_format) != 2 or header_format[0].lower() != 'bearer':
             raise AppExceptionCase.UnAuthorized("UnAuthorized")
@@ -36,3 +48,5 @@ class LoggedInAdmin(BaseAuthentication, BasePermission):
         token_credential = header_format[1]
 
         authorize_roles(token_credential, allowed_roles=['admin'])
+
+        return view

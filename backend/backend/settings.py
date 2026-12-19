@@ -10,7 +10,7 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-ENV_PATH = os.path.join(os.getenv("ENV_FILE_PATH", BASE_DIR), ".env")
+ENV_PATH = os.path.join(os.getenv('ENV_FILE_PATH', BASE_DIR), '.env')
 load_dotenv(ENV_PATH)
 
 TOML_ENV_PATH = os.path.join(os.getenv('ENV_FILE_PATH', BASE_DIR), "env.toml")
@@ -135,11 +135,12 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "EXCEPTION_HANDLER": "src.supports.handlers.handle_result",
+
     # "DEFAULT_PERMISSION_CLASSES": [
     #     "rest_framework.permissions.IsAuthenticated",
     # ],
-    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    "EXCEPTION_HANDLER": "src.supports.handlers.handle_result"
 }
 
 LOGGING = {
