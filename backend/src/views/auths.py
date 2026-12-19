@@ -7,7 +7,7 @@ from src.docs import login, auth_check
 
 class Login(APIView):
 
-    authentication_classes = []
+    permission_classes = []
 
     @login(request=AuthLogIn, responses=AuthTokenOut)
     def post(self, request):

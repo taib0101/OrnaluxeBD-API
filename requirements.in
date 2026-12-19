@@ -7,8 +7,11 @@ django-cors-headers==4.7.0
 # Django REST Framework for building APIs
 djangorestframework==3.16.1
 
-# Django Rest Framework and Simple-JWT
+# Django Rest Framework and Simple-JWT for swagger (drf_spectacular) >= 3.9
 djangorestframework_simplejwt==5.5.1
+
+# Django Rest Framework and JWT best for <=3.8
+# djangorestframework-jwt==1.11.0
 
 # Django DataBase URL
 dj_database_url==3.0.1
@@ -29,3 +32,8 @@ bcrypt==4.3.0
 
 # dotenv
 dotenv==0.9.9
+
+# toml
+toml==0.10.2
+
+distlib==0.3.0

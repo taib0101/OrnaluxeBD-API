@@ -3,11 +3,11 @@
     Designation: Software Engineer
 """
 
-import os
-import sys
-import uvicorn
 from django.core.management import execute_from_command_line
 from django.conf import settings
+import uvicorn
+import sys
+import os
 
 def run_uvicorn():
     uvicorn.run(
@@ -19,23 +19,13 @@ def run_uvicorn():
     )
 
 def main():
-    sys_argv_list = sys.argv.copy()
+
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "backend.settings")
 
     if "runuvicorn" in sys.argv:
-        sys.argv.remove("runuvicorn")
-
-    if "production" in sys.argv:
-        settings_module = "backend.settings.production"
-        sys.argv.remove("production")
+        run_uvicorn() # python3 backend/manage.py runuvicorn
     else:
-        settings_module = "backend.settings.development"
-        sys.argv.remove("development")
-
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", settings_module)
-    execute_from_command_line(sys.argv)
-
-    if "runuvicorn" in sys_argv_list:
-        run_uvicorn()
+        execute_from_command_line(sys.argv) # python3 backend/manage.py runuvicorn 0.0.0.0:8000
 
 
 if __name__ == '__main__':

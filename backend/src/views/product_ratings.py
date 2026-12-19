@@ -8,7 +8,7 @@ from src.services import product_rating_services
 
 class ProductRatingCreate(APIView):
 
-    authentication_classes = [LoggedInAdmin]
+    permission_classes = [LoggedInAdmin]
 
     @create_product_rating(request=ProductRatingIn, responses=ProductRatingOut)
     def post(self, request):
@@ -18,7 +18,7 @@ class ProductRatingCreate(APIView):
 
 class ProductRatingAll(APIView):
 
-    authentication_classes = [LoggedInAdmin]
+    permission_classes = [LoggedInAdmin]
 
     @read_product_rating_all(request=None, responses=ProductRatingTotalOut)
     def get(self, request):
@@ -28,7 +28,7 @@ class ProductRatingAll(APIView):
 
 class ProductRatingRead(APIView):
 
-    authentication_classes = [LoggedInAdmin]
+    permission_classes = [LoggedInAdmin]
 
     @read_product_rating_query(request=None, responses=ProductRatingTotalOut)
     def get(self, request):
@@ -38,7 +38,7 @@ class ProductRatingRead(APIView):
 
 class ProductRatingUpdate(APIView):
 
-    authentication_classes = [LoggedInAdmin]
+    permission_classes = [LoggedInAdmin]
 
     @update_product_rating(request=ProductRatingUpdate, responses=ProductRatingTotalOut)
     def post(self, request):
@@ -48,7 +48,7 @@ class ProductRatingUpdate(APIView):
 
 class ProductRatingDelete(APIView):
 
-    authentication_classes = [LoggedInAdmin]
+    permission_classes = [LoggedInAdmin]
 
     @delete_product_rating(request=None, responses=ProductRatingDelete)
     def get(self, request):

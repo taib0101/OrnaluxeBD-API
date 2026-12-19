@@ -1,4 +1,5 @@
 from rest_framework.authentication import BaseAuthentication
+from rest_framework.permissions import BasePermission
 
 from src.services import auth_services
 from src.supports import AppExceptionCase
@@ -19,13 +20,16 @@ def authorize_roles(token_credential: str, allowed_roles: list):
         raise AppExceptionCase.UnAuthorized("UnAuthorized")
 
 
-class LoggedInAdmin(BaseAuthentication):
+class LoggedInAdmin(BaseAuthentication, BasePermission):
     def authenticate(self, request):
         auth_header = request.headers["Authorization"]
         if not auth_header:
             raise AppExceptionCase.UnAuthorized("UnAuthorized")
         
         header_format = auth_header.split()
+
+        print("header_format = ", header_format)
+
         if len(header_format) != 2 or header_format[0].lower() != 'bearer':
             raise AppExceptionCase.UnAuthorized("UnAuthorized")
 

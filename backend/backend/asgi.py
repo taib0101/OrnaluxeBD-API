@@ -1,6 +1,8 @@
+# from django.contrib.staticfiles.handlers import StaticFilesHandler
+from django.core.asgi import get_asgi_application
+from django.conf import settings
 import os
 
-from django.core.asgi import get_asgi_application
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'backend.settings')
 

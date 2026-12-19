@@ -46,7 +46,7 @@ class RoleDelete(APIView):
 
     authentication_classes = [LoggedInAdmin]
 
-    @delete_role(request=None, responses=RoleDelete)
+    # @delete_role(request=None, responses=RoleDelete)
     def get(self, request):
         data = role_services.delete_role(request=request)
         return data

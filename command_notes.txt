@@ -1,0 +1,66 @@
+####### Initiate Django Projcet #######
+
+$ pip index versions django
+
+$ pip install django
+
+$ django-admin --version
+
+$ django-admin startproject backend .
+
+$ python3 manage.py startapp src
+
+####### Run Server #######
+
+# Web Server Gateway Interface (WSGI)
+$ python3 manage.py runserver
+            or
+$ python3 manage.py runserver 0.0.0.0:8000
+
+# Asynchronous Server Gateway Interface (ASGI)
+$ python3 manage.py runuvicorn
+
+####### Migration #######
+
+# You have 18 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, auth, contenttypes, sessions.
+# Run 'python manage.py migrate' to apply them.
+
+$ python3 manage.py migrate 
+
+$ python3 manage.py makemigrations src
+            or
+$ python3 manage.py makemigrations src --name initiate
+
+$ python3 manage.py showmigrations
+            or
+$ python3 manage.py showmigrations src
+
+# Avoid SQL query execute for migration
+$ python3 manage.py migrate --fake
+
+
+# Revert Migrate 
+
+$ python3 manage.py migrate src zero (when want to revert 0001 - last)
+$ python3 manage.py migrate src 0001 (when want to revert 0002 - last)
+
+####### Create Admin Super User #######
+
+$ python3 manage.py createsuperuser
+
+
+####### Table's Picture #######
+
+# install "$ sudo apt install graphviz", "$ pip install pydotplus"
+
+$ python3 backend/manage.py graph_models src -o schema.png 
+
+# To see specific table picture
+$ python3 manage.py graph_models src [--include-models / -I] User -o schema.png
+
+####### All URL's #######
+
+# To see all url's all url install it "$ pip install django-extensions"
+# To give this command write "INSTALLED_APPS += ['django_extensions']" into backend/settings.py
+
+$ python3 manage.py show_urls
