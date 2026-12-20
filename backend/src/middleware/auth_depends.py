@@ -22,7 +22,7 @@ def authorize_roles(token_credential: str, allowed_roles: list):
 
 class LoggedInAdmin(BaseAuthentication, BasePermission):
     def authenticate(self, request):
-        auth_header = request.headers["Authorization"]
+        auth_header = request.headers.get("Authorization", "")
         if not auth_header:
             raise AppExceptionCase.UnAuthorized("UnAuthorized")
         
@@ -36,7 +36,7 @@ class LoggedInAdmin(BaseAuthentication, BasePermission):
         authorize_roles(token_credential, allowed_roles=['admin'])
 
     def has_permission(self, request, view):
-        auth_header = request.headers["Authorization"]
+        auth_header = request.headers.get("Authorization", "")
         if not auth_header:
             raise AppExceptionCase.UnAuthorized("UnAuthorized")
         
